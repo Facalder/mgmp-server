@@ -1,7 +1,7 @@
 package infrastructure
 
 import (
-	"fmt"
+	"mgmp-server/utils"
 
 	"github.com/gofiber/fiber/v3"
 )
@@ -15,7 +15,11 @@ func RunServer() {
 		},
 	)
 
-	if err := app.Listen(":" + "8080"); err != nil {
-		fmt.Print("Server failed to start")
+	port := utils.GetEnv("APP_PORT", "8080")
+
+	utils.Log.Info().Str("port", port).Msg("Server is starting...")
+
+	if err := app.Listen(":" + port); err != nil {
+		utils.Log.Fatal().Err(err).Msg("Server failed to start")
 	}
 }

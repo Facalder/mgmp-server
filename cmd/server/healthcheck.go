@@ -2,16 +2,14 @@ package main
 
 import (
 	"fmt"
+	"mgmp-server/utils"
 	"net/http"
 	"os"
 	"time"
 )
 
 func runHealthcheck() {
-	port := os.Getenv("APP_PORT")
-	if port == "" {
-		port = "8080"
-	}
+	port := utils.GetEnv("APP_PORT", "8080")
 
 	url := fmt.Sprintf("http://localhost:%s/health", port)
 
