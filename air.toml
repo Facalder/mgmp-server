@@ -1,0 +1,29 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+cmd = "go build -o ./tmp/app ./cmd/server/main.go"
+bin = "tmp/app"
+full_bin = "./tmp/app"
+include_ext = ["go", "env"]
+exclude_dir = ["tmp", "vendor", "docs", "migrations"]
+exclude_file = ["*.md", "*.txt"]
+delay = 400
+log = "air.log"
+stop_on_error = true
+send_interrupt = true
+kill_delay = "500ms"
+
+[log]
+time = true
+main_only = false
+silent = false
+
+[color]
+main = "magenta"
+watcher = "cyan"
+build = "yellow"
+runner = "green"
+
+[misc]
+clean_on_exit = true
