@@ -26,7 +26,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
     -ldflags="-w -s -extldflags '-static'" \
     -trimpath \
     -o /out/app \
-    ./cmd/server/main.go
+    ./cmd/server
 
 FROM scratch AS prod
 

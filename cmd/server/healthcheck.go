@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func runHealthcheck() {
+func RunHealthcheck() {
 	port := utils.GetEnv("APP_PORT", "8080")
 
 	url := fmt.Sprintf("http://localhost:%s/health", port)

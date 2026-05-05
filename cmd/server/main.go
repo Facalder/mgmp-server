@@ -11,9 +11,9 @@ func main() {
 	flag.Parse()
 
 	if *healthcheck {
-		runHealthcheck()
+		RunHealthcheck()
 		return
 	}
 
-	infrastructure.RunServer()
+	infrastructure.Run()
 }
