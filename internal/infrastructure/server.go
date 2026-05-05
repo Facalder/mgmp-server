@@ -16,6 +16,8 @@ func Run() {
 		},
 	)
 
+	app.Use(utils.RequestLogger())
+
 	port := utils.GetEnv("APP_PORT", "8080")
 
 	app.Get("/", func(c fiber.Ctx) error {
