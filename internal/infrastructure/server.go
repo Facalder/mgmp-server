@@ -16,6 +16,10 @@ func Run() {
 		},
 	)
 
+	db := InitDB()
+	sqlDB, _ := db.DB()
+	defer sqlDB.Close()
+
 	app.Use(utils.RequestLogger())
 
 	port := utils.GetEnv("APP_PORT", "8080")
@@ -28,7 +32,5 @@ func Run() {
 
 	utils.Log.Info().Str("port", port).Msg("Server is starting...")
 
-	if err := app.Listen(":" + port); err != nil {
-		utils.Log.Fatal().Err(err).Msg("Server failed to start")
-	}
+	utils.Must(app.Listen(":"+port), "Server gagal memulai")
 }
