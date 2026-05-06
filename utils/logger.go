@@ -62,15 +62,16 @@ func init() {
 func RequestLogger() fiber.Handler {
 	return func(c fiber.Ctx) error {
 		start := time.Now()
-
 		err := c.Next()
 
 		latency := time.Since(start)
 		status := c.Response().StatusCode()
 
 		var event *zerolog.Event
-		if status >= 400 || err != nil {
+		if status >= 400 {
 			event = Log.Error()
+		} else if err != nil {
+			event = Log.Warn()
 		} else {
 			event = Log.Info()
 		}
