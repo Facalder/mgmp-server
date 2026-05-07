@@ -45,7 +45,7 @@ definitions:
             variables:
               SONAR_TOKEN: $SONAR_TOKEN
               SONAR_HOST_URL: $SONAR_HOST_URL
-          - pipe: sonarsource/sonarcloud-quality-gate:0.1.6
+          - pipe: sonarsource/sonarqube-quality-gate:1.1.0
             variables:
               SONAR_TOKEN: $SONAR_TOKEN
 
