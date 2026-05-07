@@ -1,6 +1,8 @@
 package utils
 
 import (
+	"fmt"
+
 	"github.com/gofiber/fiber/v3"
 )
 
@@ -19,20 +21,26 @@ type Pagination struct {
 }
 
 func SuccessResponse(c fiber.Ctx, status int, message string, data interface{}) error {
-	return c.Status(status).JSON(Response{
+	if err := c.Status(status).JSON(Response{
 		Success: true,
 		Message: message,
 		Data:    data,
-	})
+	}); err != nil {
+		return fmt.Errorf("failed to send success response: %w", err)
+	}
+	return nil
 }
 
 func SuccessWithPagination(c fiber.Ctx, status int, message string, data interface{}, meta Pagination) error {
-	return c.Status(status).JSON(Response{
+	if err := c.Status(status).JSON(Response{
 		Success: true,
 		Message: message,
 		Data:    data,
 		Meta:    meta,
-	})
+	}); err != nil {
+		return fmt.Errorf("failed to send paginated response: %w", err)
+	}
+	return nil
 }
 
 func ErrorResponse(c fiber.Ctx, status int, message string, err interface{}) error {
@@ -43,9 +51,12 @@ func ErrorResponse(c fiber.Ctx, status int, message string, err interface{}) err
 		Str("path", c.Path()).
 		Msg(message)
 
-	return c.Status(status).JSON(Response{
+	if err := c.Status(status).JSON(Response{
 		Success: false,
 		Message: message,
 		Data:    err,
-	})
+	}); err != nil {
+		return fmt.Errorf("failed to send error response: %w", err)
+	}
+	return nil
 }

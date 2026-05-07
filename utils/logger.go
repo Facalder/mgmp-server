@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"time"
@@ -68,11 +69,12 @@ func RequestLogger() fiber.Handler {
 		status := c.Response().StatusCode()
 
 		var event *zerolog.Event
-		if status >= 400 {
+		switch {
+		case status >= 400:
 			event = Log.Error()
-		} else if err != nil {
+		case err != nil:
 			event = Log.Warn()
-		} else {
+		default:
 			event = Log.Info()
 		}
 
@@ -89,6 +91,10 @@ func RequestLogger() fiber.Handler {
 			Str("ua", c.Get("User-Agent")).
 			Msg("API_REQUEST")
 
-		return err
+		if err != nil {
+			return fmt.Errorf("request handler error: %w", err)
+		}
+
+		return nil
 	}
 }

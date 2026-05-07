@@ -1,4 +1,4 @@
-.PHONY: dev-up dev-down dev-logs prod-up prod-down prod-logs
+.PHONY: dev-up dev-down dev-logs prod-up prod-down prod-logs lint lint-fix
 
 dev-up:
 	DOCKER_BUILDKIT=1 docker compose up --build app-dev postgres
@@ -17,3 +17,9 @@ prod-down:
 
 prod-logs:
 	docker compose logs -f app-prod
+
+lint:
+	golangci-lint run ./...
+
+lint-fix:
+	golangci-lint run ./... --fix
