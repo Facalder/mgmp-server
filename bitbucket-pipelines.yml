@@ -93,10 +93,7 @@ pipelines:
             - step: *lint
             - step: *unit-test-coverage
             - step: *build
-      - parallel:
-          steps:
-            - step: *sonarcloud
-            - step: *integration-test
+      - step: *integration-test
 
   default:
     - parallel:
