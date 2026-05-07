@@ -42,10 +42,12 @@ definitions:
         name: SonarQube Scan
         script:
           - pipe: sonarsource/sonarqube-scan:4.0.0
-            pipe: sonarsource/sonarcloud-quality-gate:0.1.6
             variables:
               SONAR_TOKEN: $SONAR_TOKEN
               SONAR_HOST_URL: $SONAR_HOST_URL
+          - pipe: sonarsource/sonarcloud-quality-gate:0.1.6
+            variables:
+              SONAR_TOKEN: $SONAR_TOKEN
 
     - step: &build
         name: Build Verification
@@ -69,6 +71,8 @@ definitions:
 
     - step: &docker-build
         name: Docker Build
+        services:
+          - docker
         script:
           - docker build -t backend-app .
 
