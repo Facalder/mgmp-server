@@ -38,14 +38,14 @@ definitions:
           - coverage.out
           - report.json
 
-    - step: &sonarqube
-        name: SonarQube Scan
+    - step: &sonarcloud
+        name: SonarCloud Scan
         script:
-          - pipe: sonarsource/sonarqube-scan:4.0.0
+          - pipe: sonarsource/sonarcloud-scan:3.0.0
             variables:
               SONAR_TOKEN: $SONAR_TOKEN
-              SONAR_HOST_URL: $SONAR_HOST_URL
-          - pipe: sonarsource/sonarqube-quality-gate:1.1.0
+              SONAR_ORGANIZATION: $SONAR_ORGANIZATION
+          - pipe: sonarsource/sonarcloud-quality-gate:0.1.6
             variables:
               SONAR_TOKEN: $SONAR_TOKEN
 
@@ -83,7 +83,7 @@ pipelines:
           steps:
             - step: *unit-test
             - step: *build
-      - step: *sonarqube
+      - step: *sonarcloud
       - step: *integration-test
       - step: *docker-build
 
@@ -95,7 +95,7 @@ pipelines:
             - step: *build
       - parallel:
           steps:
-            - step: *sonarqube
+            - step: *sonarcloud
             - step: *integration-test
 
   default:
