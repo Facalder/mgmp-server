@@ -1,0 +1,59 @@
+version: "2"
+
+run:
+  go: "1.26"
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    # --- Essential ---
+    - errcheck        # unchecked errors
+    - gosimple        # simplify code
+    - govet           # suspicious constructs
+    - ineffassign     # unused assignments
+    - staticcheck     # static analysis
+    - unused          # unused code
+
+    # --- Error Handling ---
+    - errorlint       # error wrapping issues
+    - wrapcheck       # errors from external packages must be wrapped
+
+    # --- Performance ---
+    - prealloc        # slice preallocation
+    - bodyclose       # http response body must be closed
+    - noctx           # http request without context
+
+    # --- Security ---
+    - gosec           # security issues
+    - exportloopref   # loop variable capture
+
+    # --- Code Quality ---
+    - gocyclo         # cyclomatic complexity
+    - dupl            # duplicated code
+    - gocritic        # opinionated checks
+
+linters-settings:
+  gocyclo:
+    min-complexity: 15
+
+  dupl:
+    threshold: 100
+
+  gosec:
+    excludes:
+      - G104  # unhandled errors (handled by errcheck)
+
+  wrapcheck:
+    ignorePackageGlobs:
+      - "github.com/gin-gonic/*"
+
+issues:
+  max-issues-per-linter: 50
+  max-same-issues: 3
+  exclude-rules:
+    - path: "_test\\.go"
+      linters:
+        - dupl
+        - gosec
+        - wrapcheck
